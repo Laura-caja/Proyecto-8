@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos de Programación & Desarrollo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #f0ede8;
+    --muted: #888899;
+    --accent: #7c6af7;
+    --accent2: #4ecdc4;
+    --accent3: #f7c948;
+    --accent4: #f06a50;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Lora', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .nav-links {
+    display: flex; gap: 4px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface2); }
+  .nav-links a.active { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(ellipse, rgba(124,106,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(124,106,247,0.12);
+    border: 0.5px solid rgba(124,106,247,0.3);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1.125rem;
+    max-width: 520px;
+    margin-bottom: 3rem;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    max-width: 720px;
+    width: 100%;
+    background: var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 0.5px solid var(--border);
+  }
+  .hero-tile {
+    background: var(--surface);
+    padding: 1.5rem;
+    text-align: left;
+    transition: background 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    color: var(--text);
+  }
+  .hero-tile:hover { background: var(--surface2); }
+  .hero-tile .tile-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 0.75rem;
+  }
+  .hero-tile .tile-label {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .hero-tile .tile-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .section-header {
+    display: flex; align-items: flex-start; gap: 2rem;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(124,106,247,0.1);
+    border: 0.5px solid rgba(124,106,247,0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-top: 6px;
+    white-space: nowrap;
+  }
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .section-header p {
+    color: var(--muted);
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  /* CONCEPT CARDS */
+  .concept-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .concept-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+  .concept-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .concept-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tag-repo { background: rgba(78,205,196,0.15); color: var(--accent2); border: 0.5px solid rgba(78,205,196,0.25); }
+  .tag-prog { background: rgba(124,106,247,0.15); color: var(--accent); border: 0.5px solid rgba(124,106,247,0.25); }
+  .tag-think { background: rgba(247,201,72,0.15); color: var(--accent3); border: 0.5px solid rgba(247,201,72,0.25); }
+  .tag-dev { background: rgba(240,106,80,0.15); color: var(--accent4); border: 0.5px solid rgba(240,106,80,0.25); }
+
+  .concept-body { color: var(--muted); line-height: 1.75; }
+  .concept-body strong { color: var(--text); font-style: normal; font-weight: 500; }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #0d0d15;
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+  .code-block .line { display: block; }
+  .kw { color: #7c6af7; }
+  .fn { color: #4ecdc4; }
+  .str { color: #f7c948; }
+  .cm { color: #555570; font-style: italic; }
+  .num { color: #f06a50; }
+  .var { color: #f0ede8; }
+
+  /* GRID LAYOUTS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+  /* MINI CARD */
+  .mini-card {
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .mini-card h4 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .mini-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 0; }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .flow-step {
+    background: var(--surface2);
+    border: 0.5px solid var(--border2);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .flow-arrow { color: var(--muted); font-size: 18px; padding: 0 4px; }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 1.25rem 0;
+  }
+  .data-table th {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 0.5px solid var(--border2);
+  }
+  .data-table td {
+    padding: 10px 12px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .data-table td:first-child { color: var(--accent); }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  /* SCROLL ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 640px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .hero-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .section-header { flex-direction: column; gap: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">devfundamentos</span>
+  <ul class="nav-links">
+    <li><a href="#repositorio">Repositorio</a></li>
+    <li><a href="#programacion">Programación</a></li>
+    <li><a href="#pensamiento">Pensamiento</a></li>
+    <li><a href="#desarrollo">Desarrollo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-badge">✦ Fundamentos de Computación</span>
+  <h1>Aprende los<br><span>conceptos clave</span><br>del desarrollo</h1>
+  <p class="hero-sub">Desde repositorios de software hasta arquitectura de aplicaciones — todo en un solo lugar.</p>
+
+  <div class="hero-grid">
+    <a href="#repositorio" class="hero-tile">
+      <div class="tile-icon" style="background:rgba(78,205,196,0.1);">🗃️</div>
+      <div class="tile-label">Repositorio</div>
+      <div class="tile-count">1 tema</div>
+    </a>
+    <a href="#programacion" class="hero-tile">
+      <div class="tile-icon" style="background:rgba(124,106,247,0.1);">💻</div>
+      <div class="tile-label">Programación</div>
+      <div class="tile-count">5 conceptos</div>
+    </a>
+    <a href="#pensamiento" class="hero-tile">
+      <div class="tile-icon" style="background:rgba(247,201,72,0.1);">🧠</div>
+      <div class="tile-label">Pensamiento</div>
+      <div class="tile-count">4 pilares</div>
+    </a>
+    <a href="#desarrollo" class="hero-tile">
+      <div class="tile-icon" style="background:rgba(240,106,80,0.1);">🚀</div>
+      <div class="tile-label">Desarrollo</div>
+      <div class="tile-count">3 etapas</div>
+    </a>
+    <a href="#programacion" class="hero-tile">
+      <div class="tile-icon" style="background:rgba(255,255,255,0.05);">{ }</div>
+      <div class="tile-label">Código</div>
+      <div class="tile-count">Ejemplos reales</div>
+    </a>
+    <a href="#pensamiento" class="hero-tile">
+      <div class="tile-icon" style="background:rgba(255,255,255,0.05);">⚙️</div>
+      <div class="tile-label">Algoritmos</div>
+      <div class="tile-count">Paso a paso</div>
+    </a>
+  </div>
+</div>
+
+<!-- SECCIÓN 1: REPOSITORIO -->
+<hr class="divider">
+<section id="repositorio">
+  <div class="section-header fade-in">
+    <span class="section-num">01</span>
+    <div>
+      <h2>Repositorio de Software</h2>
+      <p>Un sistema para gestionar, versionar y colaborar en código fuente.</p>
+    </div>
+  </div>
+
+  <div class="concept-card fade-in">
+    <h3>
+      ¿Qué es un Repositorio?
+      <span class="concept-tag tag-repo">Definición</span>
+    </h3>
+    <p class="concept-body">
+      Un <strong>repositorio de software</strong> es un almacén centralizado donde se guarda el código fuente de un proyecto, junto con su historial completo de cambios. Permite que múltiples desarrolladores trabajen en el mismo proyecto de forma organizada, sin pisarse los cambios entre sí.
+    </p>
+    <p class="concept-body" style="margin-top:1rem">
+      Los repositorios usan sistemas de <strong>control de versiones</strong> como <strong>Git</strong>, que registra cada modificación: quién la hizo, cuándo y por qué. Esto permite regresar a cualquier punto anterior del proyecto.
+    </p>
+    <div class="flow" style="margin-top:1.5rem">
+      <span class="flow-step">Código local</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">git add</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">git commit</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">git push</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Repositorio remoto</span>
+    </div>
+  </div>
+
+  <div class="two-col fade-in">
+    <div class="mini-card">
+      <h4>📦 Repositorio Local</h4>
+      <p>Vive en tu máquina. Registra cambios sin necesitar internet. Es tu espacio de trabajo personal con toda la historia del proyecto.</p>
+    </div>
+    <div class="mini-card">
+      <h4>☁️ Repositorio Remoto</h4>
+      <p>Alojado en la nube (GitHub, GitLab, Bitbucket). Actúa como punto central para que el equipo sincronice su trabajo.</p>
+    </div>
+    <div class="mini-card">
+      <h4>🌿 Ramas (Branches)</h4>
+      <p>Líneas paralelas de desarrollo. Permiten trabajar en nuevas funcionalidades sin afectar el código principal (<code>main</code>).</p>
+    </div>
+    <div class="mini-card">
+      <h4>🔀 Merge &amp; Pull Request</h4>
+      <p>Proceso de integrar los cambios de una rama a otra. Los Pull Requests permiten revisión de código antes de integrar.</p>
+    </div>
+  </div>
+
+  <div class="concept-card fade-in" style="margin-top:1.5rem">
+    <h3>Comandos Git esenciales <span class="concept-tag tag-repo">Código</span></h3>
+    <div class="code-block">
+      <span class="line"><span class="cm"># Inicializar un repositorio</span></span>
+      <span class="line"><span class="fn">git init</span></span>
+      <span class="line"> </span>
+      <span class="line"><span class="cm"># Ver el estado de los archivos</span></span>
+      <span class="line"><span class="fn">git status</span></span>
+      <span class="line"> </span>
+      <span class="line"><span class="cm"># Preparar cambios para confirmar</span></span>
+      <span class="line"><span class="fn">git add</span> <span class="var">.</span></span>
+      <span class="line"> </span>
+      <span class="line"><span class="cm"># Guardar un punto de control</span></span>
+      <span class="line"><span class="fn">git commit</span> <span class="var">-m</span> <span class="str">"feat: agrega función de login"</span></span>
+      <span class="line"> </span>
+      <span class="line"><span class="cm"># Subir al repositorio remoto</span></span>
+      <span class="line"><span class="fn">git push</span> <span class="var">origin main</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 2: PROGRAMACIÓN BÁSICA -->
+<hr class="divider">
+<section id="programacion">
+  <div class="section-header fade-in">
+    <span class="section-num">02</span>
+    <div>
+      <h2>Programación Básica</h2>
+      <p>Los bloques fundamentales para construir cualquier software.</p>
+    </div>
+  </div>
+
+  <!-- Definición -->
+  <div class="concept-card fade-in">
+    <h3>¿Qué es Programar? <span class="concept-tag tag-prog">Definición</span></h3>
+    <p class="concept-body">
+      <strong>Programar</strong> es escribir instrucciones precisas que una computadora puede entender y ejecutar para resolver un problema o realizar una tarea. Es como escribir una receta detallada: la computadora sigue cada paso exactamente como se indica.
+    </p>
+    <p class="concept-body" style="margin-top:0.75rem">
+      Un <strong>lenguaje de programación</strong> (Python, JavaScript, Java, etc.) es el idioma que usamos para comunicarnos con la máquina. Cada lenguaje tiene su propia sintaxis — su gramática — pero todos comparten los mismos conceptos fundamentales.
+    </p>
+  </div>
+
+  <!-- Variables -->
+  <div class="concept-card fade-in">
+    <h3>Variables <span class="concept-tag tag-prog">Almacenamiento</span></h3>
+    <p class="concept-body">Una <strong>variable</strong> es un contenedor con nombre que guarda un valor en la memoria del programa. Ese valor puede cambiar durante la ejecución.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Tipo</th><th>Ejemplo</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td>int</td><td>edad = 22</td><td>Número entero</td></tr>
+        <tr><td>float</td><td>precio = 19.99</td><td>Número decimal</td></tr>
+        <tr><td>str</td><td>nombre = "Ana"</td><td>Texto (cadena)</td></tr>
+        <tr><td>bool</td><td>activo = True</td><td>Verdadero o Falso</td></tr>
+      </tbody>
+    </table>
+
+    <div class="code-block">
+      <span class="line"><span class="cm"># Python — Variables de distintos tipos</span></span>
+      <span class="line"><span class="var">nombre</span> = <span class="str">"María"</span>          <span class="cm"># str</span></span>
+      <span class="line"><span class="var">edad</span>   = <span class="num">20</span>              <span class="cm"># int</span></span>
+      <span class="line"><span class="var">nota</span>   = <span class="num">4.5</span>             <span class="cm"># float</span></span>
+      <span class="line"><span class="var">activo</span> = <span class="kw">True</span>            <span class="cm"># bool</span></span>
+      <span class="line"> </span>
+      <span class="line"><span class="fn">print</span>(<span class="str">f"Hola, </span><span class="var">{nombre}</span><span class="str">! Tienes </span><span class="var">{edad}</span><span class="str"> años."</span>)</span>
+    </div>
+  </div>
+
+  <!-- Sentencias de control de flujo -->
+  <div class="concept-card fade-in">
+    <h3>Sentencias de Control de Flujo <span class="concept-tag tag-prog">Control</span></h3>
+    <p class="concept-body">Permiten que el programa <strong>tome decisiones</strong> y <strong>repita acciones</strong> según condiciones. Sin ellas, el código siempre haría exactamente lo mismo en el mismo orden.</p>
+
+    <div class="two-col" style="margin-top:1.25rem">
+      <div>
+        <p style="font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px;">IF / ELSE — Decisiones</p>
+        <div class="code-block" style="margin:0">
+          <span class="line"><span class="kw">if</span> <span class="var">nota</span> >= <span class="num">3.0</span>:</span>
+          <span class="line">    <span class="fn">print</span>(<span class="str">"Aprobado ✓"</span>)</span>
+          <span class="line"><span class="kw">elif</span> <span class="var">nota</span> >= <span class="num">2.5</span>:</span>
+          <span class="line">    <span class="fn">print</span>(<span class="str">"Habilitado"</span>)</span>
+          <span class="line"><span class="kw">else</span>:</span>
+          <span class="line">    <span class="fn">print</span>(<span class="str">"Reprobado ✗"</span>)</span>
+        </div>
+      </div>
+      <div>
+        <p style="font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--accent2);margin-bottom:8px;">FOR / WHILE — Bucles</p>
+        <div class="code-block" style="margin:0">
+          <span class="line"><span class="cm"># Repite 5 veces</span></span>
+          <span class="line"><span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):</span>
+          <span class="line">    <span class="fn">print</span>(<span class="str">f"Paso </span><span class="var">{i}</span><span class="str">"</span>)</span>
+          <span class="line"> </span>
+          <span class="line"><span class="cm"># Mientras sea verdad</span></span>
+          <span class="line"><span class="kw">while</span> <span class="var">contador</span> < <span class="num">10</span>:</span>
+          <span class="line">    <span class="var">contador</span> += <span class="num">1</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Funciones -->
+  <div class="concept-card fade-in">
+    <h3>Funciones <span class="concept-tag tag-prog">Reutilización</span></h3>
+    <p class="concept-body">Una <strong>función</strong> es un bloque de código con nombre que realiza una tarea específica y puede ser llamado (invocado) cuantas veces sea necesario. Evitan la repetición de código y mejoran la organización.</p>
+    <div class="code-block">
+      <span class="line"><span class="kw">def</span> <span class="fn">calcular_promedio</span>(<span class="var">notas</span>):</span>
+      <span class="line">    <span class="str">"""Calcula el promedio de una lista de notas."""</span></span>
+      <span class="line">    <span class="kw">if</span> <span class="kw">not</span> <span class="var">notas</span>:</span>
+      <span class="line">        <span class="kw">return</span> <span class="num">0</span></span>
+      <span class="line">    <span class="kw">return</span> <span class="fn">sum</span>(<span class="var">notas</span>) / <span class="fn">len</span>(<span class="var">notas</span>)</span>
+      <span class="line"> </span>
+      <span class="line"><span class="cm"># Llamar la función con distintos argumentos</span></span>
+      <span class="line"><span class="var">mis_notas</span> = [<span class="num">4.5</span>, <span class="num">3.8</span>, <span class="num">4.2</span>, <span class="num">3.0</span>]</span>
+      <span class="line"><span class="var">resultado</span> = <span class="fn">calcular_promedio</span>(<span class="var">mis_notas</span>)</span>
+      <span class="line"><span class="fn">print</span>(<span class="str">f"Promedio: </span><span class="var">{resultado}</span><span class="str">"</span>)  <span class="cm"># Promedio: 3.875</span></span>
+    </div>
+  </div>
+
+  <!-- Estructuras de datos -->
+  <div class="concept-card fade-in">
+    <h3>Estructuras de Datos <span class="concept-tag tag-prog">Organización</span></h3>
+    <p class="concept-body">Son formas de <strong>organizar y almacenar múltiples datos</strong> para que puedan ser usados eficientemente. Cada estructura tiene sus ventajas según el caso de uso.</p>
+    <div class="three-col" style="margin-top:1.25rem">
+      <div class="mini-card">
+        <h4>📋 Lista (Array)</h4>
+        <div class="code-block" style="margin:8px 0; padding:10px">
+          <span class="line"><span class="var">frutas</span> = [</span>
+          <span class="line">  <span class="str">"mango"</span>,</span>
+          <span class="line">  <span class="str">"pera"</span>,</span>
+          <span class="line">  <span class="str">"piña"</span></span>
+          <span class="line">]</span>
+        </div>
+        <p>Colección ordenada. Acceso por índice. Permite duplicados.</p>
+      </div>
+      <div class="mini-card">
+        <h4>📖 Diccionario (Map)</h4>
+        <div class="code-block" style="margin:8px 0; padding:10px">
+          <span class="line"><span class="var">persona</span> = {</span>
+          <span class="line">  <span class="str">"nombre"</span>: <span class="str">"Ana"</span>,</span>
+          <span class="line">  <span class="str">"edad"</span>: <span class="num">22</span></span>
+          <span class="line">}</span>
+        </div>
+        <p>Pares clave-valor. Acceso rápido por clave. Muy usado en APIs.</p>
+      </div>
+      <div class="mini-card">
+        <h4>📦 Conjunto (Set)</h4>
+        <div class="code-block" style="margin:8px 0; padding:10px">
+          <span class="line"><span class="var">colores</span> = {</span>
+          <span class="line">  <span class="str">"rojo"</span>,</span>
+          <span class="line">  <span class="str">"azul"</span>,</span>
+          <span class="line">  <span class="str">"verde"</span></span>
+          <span class="line">}</span>
+        </div>
+        <p>Sin duplicados. Útil para operaciones de conjuntos matemáticos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 3: PENSAMIENTO COMPUTACIONAL -->
+<hr class="divider">
+<section id="pensamiento">
+  <div class="section-header fade-in">
+    <span class="section-num">03</span>
+    <div>
+      <h2>Pensamiento Computacional</h2>
+      <p>La forma de razonar para resolver problemas complejos con la ayuda de la computación.</p>
+    </div>
+  </div>
+
+  <div class="concept-card fade-in">
+    <h3>Descomposición de Problemas <span class="concept-tag tag-think">Pilar I</span></h3>
+    <p class="concept-body">
+      Consiste en <strong>dividir un problema grande en partes más pequeñas y manejables</strong>. Cada parte es más fácil de entender, diseñar y resolver por separado.
+    </p>
+    <div style="margin-top:1.25rem">
+      <p style="font-family:var(--font-mono);font-size:12px;color:var(--accent3);margin-bottom:1rem">Ejemplo: Construir una app de notas</p>
+      <div class="flow">
+        <span class="flow-step">App de Notas</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Autenticación</span>
+        <span class="flow-arrow">+</span>
+        <span class="flow-step">Crear nota</span>
+        <span class="flow-arrow">+</span>
+        <span class="flow-step">Editar nota</span>
+        <span class="flow-arrow">+</span>
+        <span class="flow-step">Eliminar nota</span>
+        <span class="flow-arrow">+</span>
+        <span class="flow-step">Base de datos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card fade-in">
+    <h3>Pensamiento Algorítmico <span class="concept-tag tag-think">Pilar II</span></h3>
+    <p class="concept-body">
+      Es la capacidad de <strong>definir una secuencia ordenada y precisa de pasos</strong> para resolver un problema. Un algoritmo tiene: entrada, proceso y salida. Es la receta antes del código.
+    </p>
+    <div class="two-col" style="margin-top:1.25rem">
+      <div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:8px">Algoritmo en lenguaje natural:</p>
+        <div class="mini-card">
+          <p style="font-family:var(--font-mono);font-size:12px;line-height:2">
+            1. Recibir lista de notas<br>
+            2. Sumar todas las notas<br>
+            3. Contar cuántas notas hay<br>
+            4. Dividir suma entre conteo<br>
+            5. Si resultado ≥ 3: Aprobado<br>
+            6. Si no: Reprobado
+          </p>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:8px">El mismo algoritmo en código:</p>
+        <div class="code-block" style="margin:0">
+          <span class="line"><span class="kw">def</span> <span class="fn">evaluar</span>(<span class="var">notas</span>):</span>
+          <span class="line">    <span class="var">suma</span> = <span class="fn">sum</span>(<span class="var">notas</span>)</span>
+          <span class="line">    <span class="var">n</span> = <span class="fn">len</span>(<span class="var">notas</span>)</span>
+          <span class="line">    <span class="var">prom</span> = <span class="var">suma</span> / <span class="var">n</span></span>
+          <span class="line">    <span class="kw">if</span> <span class="var">prom</span> >= <span class="num">3.0</span>:</span>
+          <span class="line">        <span class="kw">return</span> <span class="str">"Aprobado"</span></span>
+          <span class="line">    <span class="kw">return</span> <span class="str">"Reprobado"</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card fade-in">
+    <h3>Reconocimiento de Patrones <span class="concept-tag tag-think">Pilar III</span></h3>
+    <p class="concept-body">
+      Es la habilidad de <strong>identificar similitudes, tendencias o regularidades</strong> entre problemas o datos. Al reconocer un patrón, podemos reutilizar soluciones ya conocidas en lugar de empezar desde cero.
+    </p>
+    <div class="three-col" style="margin-top:1.25rem">
+      <div class="mini-card">
+        <h4>🔄 Patrones repetitivos</h4>
+        <p>Si algo se repite 3 veces en el código, probablemente debería ser una función o un bucle.</p>
+      </div>
+      <div class="mini-card">
+        <h4>🏗️ Patrones de diseño</h4>
+        <p>Soluciones estandarizadas para problemas recurrentes en software: Singleton, Factory, Observer...</p>
+      </div>
+      <div class="mini-card">
+        <h4>📊 Patrones en datos</h4>
+        <p>Identificar que usuarios activos tienen un comportamiento similar para personalizar la experiencia.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card fade-in">
+    <h3>Abstracción <span class="concept-tag tag-think">Pilar IV</span></h3>
+    <p class="concept-body">
+      Consiste en <strong>enfocarse en lo esencial</strong> y ocultar los detalles innecesarios. La abstracción nos permite trabajar con conceptos simples sin preocuparnos por la complejidad interna.
+    </p>
+    <div class="code-block">
+      <span class="line"><span class="cm"># Sin abstracción — detallado y repetitivo</span></span>
+      <span class="line"><span class="var">area1</span> = <span class="num">5</span> * <span class="num">3</span>  <span class="cm"># largo * ancho</span></span>
+      <span class="line"><span class="var">area2</span> = <span class="num">8</span> * <span class="num">4</span></span>
+      <span class="line"> </span>
+      <span class="line"><span class="cm"># Con abstracción — oculta los detalles</span></span>
+      <span class="line"><span class="kw">class</span> <span class="fn">Rectangulo</span>:</span>
+      <span class="line">    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, <span class="var">largo</span>, <span class="var">ancho</span>):</span>
+      <span class="line">        <span class="var">self</span>.<span class="var">largo</span> = <span class="var">largo</span></span>
+      <span class="line">        <span class="var">self</span>.<span class="var">ancho</span> = <span class="var">ancho</span></span>
+      <span class="line">    <span class="kw">def</span> <span class="fn">area</span>(<span class="var">self</span>):</span>
+      <span class="line">        <span class="kw">return</span> <span class="var">self</span>.<span class="var">largo</span> * <span class="var">self</span>.<span class="var">ancho</span></span>
+      <span class="line"> </span>
+      <span class="line"><span class="cm"># Ahora no importa cómo se calcula, solo qué hace</span></span>
+      <span class="line"><span class="var">r</span> = <span class="fn">Rectangulo</span>(<span class="num">5</span>, <span class="num">3</span>)</span>
+      <span class="line"><span class="fn">print</span>(<span class="var">r</span>.<span class="fn">area</span>())  <span class="cm"># 15</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 4: DESARROLLO DE APLICACIONES -->
+<hr class="divider">
+<section id="desarrollo">
+  <div class="section-header fade-in">
+    <span class="section-num">04</span>
+    <div>
+      <h2>Desarrollo de Aplicaciones</h2>
+      <p>El proceso completo desde la idea hasta la aplicación funcionando en producción.</p>
+    </div>
+  </div>
+
+  <div class="concept-card fade-in">
+    <h3>Entorno de Despliegue <span class="concept-tag tag-dev">Infraestructura</span></h3>
+    <p class="concept-body">
+      El <strong>entorno de despliegue</strong> es el conjunto de servidores, servicios y configuraciones donde la aplicación vive y es accesible para los usuarios. Existen distintos entornos que separan el trabajo en curso de lo que está en producción.
+    </p>
+    <div class="three-col" style="margin-top:1.25rem">
+      <div class="mini-card" style="border-top: 2px solid rgba(124,106,247,0.5)">
+        <h4>🔧 Desarrollo (Dev)</h4>
+        <p>Máquina local del desarrollador. Donde se escribe y prueba el código por primera vez. Errores aquí son normales y esperados.</p>
+      </div>
+      <div class="mini-card" style="border-top: 2px solid rgba(247,201,72,0.5)">
+        <h4>🧪 Pruebas (Staging)</h4>
+        <p>Servidor que replica producción. Aquí QA valida la funcionalidad antes de que llegue a los usuarios reales.</p>
+      </div>
+      <div class="mini-card" style="border-top: 2px solid rgba(78,205,196,0.5)">
+        <h4>🚀 Producción (Prod)</h4>
+        <p>El entorno real donde viven los usuarios. Cambios aquí deben estar completamente probados. Alta disponibilidad y seguridad.</p>
+      </div>
+    </div>
+    <div class="code-block" style="margin-top:1.25rem">
+      <span class="line"><span class="cm"># Variables de entorno por contexto</span></span>
+      <span class="line"><span class="cm"># .env.development</span></span>
+      <span class="line"><span class="var">DB_URL</span>=<span class="str">"localhost:5432/myapp_dev"</span></span>
+      <span class="line"><span class="var">API_URL</span>=<span class="str">"http://localhost:3000"</span></span>
+      <span class="line"> </span>
+      <span class="line"><span class="cm"># .env.production</span></span>
+      <span class="line"><span class="var">DB_URL</span>=<span class="str">"postgres.prod.server/myapp"</span></span>
+      <span class="line"><span class="var">API_URL</span>=<span class="str">"https://api.miapp.com"</span></span>
+    </div>
+  </div>
+
+  <div class="concept-card fade-in">
+    <h3>Requisitos y Requerimientos <span class="concept-tag tag-dev">Planeación</span></h3>
+    <p class="concept-body">
+      Antes de escribir una sola línea de código, es fundamental entender <strong>qué debe hacer la aplicación</strong> y bajo qué condiciones. Los requerimientos son el contrato entre el cliente y el equipo de desarrollo.
+    </p>
+    <table class="data-table">
+      <thead>
+        <tr><th>Tipo</th><th>¿Qué define?</th><th>Ejemplo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Funcional</td><td>Qué hace el sistema</td><td>El usuario puede iniciar sesión con email y contraseña</td></tr>
+        <tr><td>No funcional</td><td>Cómo lo hace</td><td>La respuesta del login debe ser menor a 200ms</td></tr>
+        <tr><td>Restricción</td><td>Límites del proyecto</td><td>Debe funcionar en Android 10+ e iOS 14+</td></tr>
+        <tr><td>Negocio</td><td>Reglas de la organización</td><td>Solo usuarios premium pueden exportar PDF</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="concept-card fade-in">
+    <h3>Arquitectura de Software <span class="concept-tag tag-dev">Estructura</span></h3>
+    <p class="concept-body">
+      La <strong>arquitectura</strong> define la estructura de alto nivel de la aplicación: cómo se organizan sus componentes y cómo interactúan entre sí. Una buena arquitectura hace el software más mantenible, escalable y testeable.
+    </p>
+    <div class="two-col" style="margin-top:1.25rem">
+      <div class="mini-card">
+        <h4>🎭 MVC (Model-View-Controller)</h4>
+        <p>Separa los datos (Model), la interfaz (View) y la lógica (Controller). Muy común en aplicaciones web tradicionales.</p>
+      </div>
+      <div class="mini-card">
+        <h4>⚙️ Microservicios</h4>
+        <p>La app se divide en pequeños servicios independientes. Cada uno tiene su propia base de datos y se comunica por APIs.</p>
+      </div>
+      <div class="mini-card">
+        <h4>📱 Cliente-Servidor</h4>
+        <p>El frontend (cliente) solicita datos al backend (servidor) a través de una API. Arquitectura estándar para apps móviles.</p>
+      </div>
+      <div class="mini-card">
+        <h4>📚 Clean Architecture</h4>
+        <p>Capas concéntricas de responsabilidades. El núcleo de negocio no depende de frameworks o bases de datos.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;background:var(--surface2);border-radius:12px;padding:1.5rem">
+      <p style="font-family:var(--font-mono);font-size:11px;color:var(--accent4);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.08em">Flujo típico: App móvil → API → Base de datos</p>
+      <div class="flow">
+        <span class="flow-step">📱 App React Native</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">HTTPS Request</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">REST API (Node.js)</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Controlador</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Base de Datos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+<footer>
+  <p>devfundamentos · Fundamentos de Programación y Desarrollo de Software</p>
+  <p style="margin-top:0.5rem;color:#444">Construido con HTML, CSS &amp; JavaScript puro · Publicado en GitHub Pages</p>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
